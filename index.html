@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MixHits - Novo Fundo e Posicionamento</title>
+    <style>
+        /* 🚩 1. VARIÁVEIS DE POSIÇÃO FÁCIL (EDITAR AQUI) 🚩 */
+        :root {
+            /* Mova para ESQUERDA ou DIREITA. O valor 40vw coloca o texto na extrema direita. */
+            /* Use valores negativos para ESQUERDA (ex: -30vw) e positivos para DIREITA. */
+            --horizontal-offset: 40vw; 
+            
+            /* Mova para CIMA ou BAIXO. Use valores negativos para CIMA (ex: -50px) e positivos para BAIXO. */
+            --vertical-offset: 0px; 
+        }
+
+        /* 2. Reset e Garantia de Sem Rolagem */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%; 
+            overflow: hidden; /* Remove a barra de rolagem */
+            font-family: Arial, sans-serif;
+            color: white;
+            display: flex; 
+            align-items: center; /* Centraliza verticalmente o ponto de âncora */
+            justify-content: center; /* Centraliza horizontalmente o ponto de âncora */
+            box-sizing: border-box; 
+        }
+
+        /* 3. Estilização do Vídeo de Fundo */
+        #video-background {
+            position: fixed; 
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1; 
+            object-fit: cover; 
+            background-color: black; 
+        }
+
+        /* 4. Estilização do Lettering */
+        .lettering-container {
+            z-index: 1; 
+            text-align: right; 
+            /* APLICA AS VARIÁVEIS: Desloca o texto a partir do centro da tela (ponto de âncora) */
+            transform: translate(var(--horizontal-offset), var(--vertical-offset));
+        }
+
+        .lettering-container h1 {
+            /* Tamanho de fonte revertido para o original solicitado (3vw) */
+            font-size: 3vw; 
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+            /* Animação de flutuação suave */
+            animation: float 4s ease-in-out infinite alternate; 
+            margin: 0; 
+        }
+        
+        /* 5. Definição da Animação Flutuante */
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(0, -10px);
+            }
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay loop muted playsinline id="video-background">
+        <source src="https://cdn.pixabay.com/video/2018/12/03/19725-304748190_large.mp4" type="video/mp4">
+        Seu navegador não suporta a tag de vídeo.
+    </video>
+
+    <div class="lettering-container">
+        <h1>xat.com/MixHits</h1>
+    </div>
+
+</body>
+</html>
